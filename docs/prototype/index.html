@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faha Shop | Interactive Figma-Style Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #0c0f17;
+      --bg-surface: #141824;
+      --bg-card: #1c2234;
+      --bg-card-hover: #232b42;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-focus: #3b82f6;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: rgba(37, 99, 235, 0.15);
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 12px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top Disclaimer Banner */
+    .top-banner {
+      background: linear-gradient(90deg, #0f172a, #1e3a8a, #0f172a);
+      border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #bae6fd;
+    }
+
+    .badge-pill {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Header / Navbar */
+    header {
+      background: rgba(20, 24, 36, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .navbar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .logo span {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 480px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 16px 10px 42px;
+      border-radius: 9999px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 16px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-icon {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .btn-icon:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .cart-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+
+    .user-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #172554 0%, #0f172a 100%);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: 20px;
+      padding: 44px 36px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 620px;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #7dd3fc, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-muted);
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* Category Filter Pills */
+    .filter-bar {
+      max-width: 1280px;
+      margin: 28px auto 0;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .filter-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill:hover,
+    .filter-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Product Grid */
+    .catalogue-container {
+      max-width: 1280px;
+      margin: 28px auto 60px;
+      padding: 0 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: var(--shadow);
+    }
+
+    .product-thumb {
+      height: 220px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .product-thumb img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-thumb img {
+      transform: scale(1.06);
+    }
+
+    .category-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(8px);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stock-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .product-desc {
+      color: var(--text-dim);
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .product-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .btn-add {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Cart Slide-Over Drawer */
+    .cart-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      z-index: 101;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-title {
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .cart-item-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 8px;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-item-img img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stepper-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .stepper-value {
+      font-size: 13px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .cart-footer {
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      margin-top: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-checkout:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.4);
+    }
+
+    /* Checkout Modal View */
+    .checkout-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .checkout-modal-overlay.open {
+      display: flex;
+    }
+
+    .checkout-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-card {
+        padding: 28px 20px;
+      }
+      .hero-title {
+        font-size: 28px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .payment-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+    }
+
+    .payment-option.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Success Confirmation Screen */
+    .success-view {
+      text-align: center;
+      padding: 40px 20px;
+      display: none;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+      font-size: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      border: 2px solid var(--success);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mock Safety Top Banner -->
+  <div class="top-banner">
+    <span class="badge-pill">Mock Demo</span>
+    <span>Faha Mock E-Commerce Platform • Zero Real Money • Interactive Prototype</span>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="navbar">
+      <div class="logo" onclick="resetFilters()">
+        <span>✦</span> FAHA <span>SHOP</span>
+      </div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search mechanical keyboards, audio, desk gear..." oninput="handleSearch()">
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn-icon" onclick="toggleCart(true)">
+          🛒 Cart
+          <span class="cart-badge" id="cartCountBadge">2</span>
+        </button>
+        <div class="user-avatar" title="Fahad Mohamed">FM</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-content">
+        <span class="badge-pill" style="margin-bottom: 12px; display: inline-block;">Figma-Style Architecture Preview</span>
+        <h1 class="hero-title">Curated Tech Gear for <span>Creators & Engineers</span></h1>
+        <p class="hero-subtitle">High-performance mechanical keyboards, studio audio, and precision ergonomics for your ultimate developer workstation.</p>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn-add" onclick="document.getElementById('catalogue').scrollIntoView({behavior:'smooth'})" style="padding: 12px 24px; font-size: 14px;">Browse Catalogue ↓</button>
+          <button class="btn-icon" onclick="openCheckoutModal()" style="border-radius: 10px;">Test Checkout Flow ⚡</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Pills -->
+  <div class="filter-bar">
+    <button class="filter-pill active" onclick="filterCategory('all', this)">All Products</button>
+    <button class="filter-pill" onclick="filterCategory('Keyboards', this)">Keyboards</button>
+    <button class="filter-pill" onclick="filterCategory('Audio', this)">Studio Audio</button>
+    <button class="filter-pill" onclick="filterCategory('Accessories', this)">Desk Accessories</button>
+  </div>
+
+  <!-- Catalogue Section -->
+  <main class="catalogue-container" id="catalogue">
+    <div class="section-header">
+      <h2 class="section-title" id="catalogueTitle">Featured Products</h2>
+      <span style="color: var(--text-dim); font-size: 14px;" id="productCountLabel">Showing 6 products</span>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Cards rendered dynamically via JS -->
+    </div>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="cart-drawer-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-title">
+        <span>🛒</span> Your Shopping Cart
+      </div>
+      <button class="close-btn" onclick="toggleCart(false)">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItemsContainer">
+      <!-- Line items rendered dynamically -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Mock Tax (5%)</span>
+        <span id="cartTax">₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Estimated Total</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-checkout" onclick="proceedFromCartToCheckout()">Proceed to Checkout ⚡</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="checkout-modal-overlay" id="checkoutOverlay">
+    <div class="checkout-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+        <h2 style="font-size: 20px; font-weight: 700;">Checkout & Simulation Details</h2>
+        <button class="close-btn" onclick="closeCheckoutModal()">×</button>
+      </div>
+
+      <div id="checkoutFormContent">
+        <div class="checkout-grid">
+          <div>
+            <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--accent);">1. Delivery Information</h3>
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" class="form-input" id="custName" value="Fahad Mohamed">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Street Address</label>
+              <input type="text" class="form-input" id="custAddress" value="42 Silicon Valley Lane, Tech Zone">
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div class="form-group">
+                <label class="form-label">City</label>
+                <input type="text" class="form-input" id="custCity" value="Bengaluru">
+              </div>
+              <div class="form-group">
+                <label class="form-label">PIN Code</label>
+                <input type="text" class="form-input" id="custPin" value="560001">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="text" class="form-input" id="custPhone" value="+91 98765 43210">
+            </div>
+
+            <h3 style="font-size: 16px; margin: 20px 0 12px; color: var(--accent);">2. Mock Payment Method</h3>
+            <div class="payment-options">
+              <div class="payment-option selected" onclick="selectPayment(this, 'Mock Credit Card')">
+                <span>💳 Mock Credit Card (Simulation)</span>
+                <span>✓</span>
+              </div>
+              <div class="payment-option" onclick="selectPayment(this, 'Mock UPI')">
+                <span>📱 Mock UPI / QR</span>
+                <span></span>
+              </div>
+              <div class="payment-option" onclick="selectPayment(this, 'Cash on Delivery')">
+                <span>💵 Cash on Delivery</span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size: 16px; margin-bottom: 16px; color: var(--accent);">Order Review</h3>
+            <div style="background: var(--bg-card); padding: 18px; border-radius: 12px; border: 1px solid var(--border);">
+              <div id="checkoutSummaryItems" style="margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;">
+                <!-- Summaries rendered here -->
+              </div>
+              <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="chkSubtotal">₹0</span>
+              </div>
+              <div class="summary-row">
+                <span>Mock GST (5%)</span>
+                <span id="chkTax">₹0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Authoritative Total</span>
+                <span id="chkTotal">₹0</span>
+              </div>
+              <div style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 8px; padding: 10px; font-size: 12px; color: #fbbf24; margin-bottom: 16px;">
+                ⚠️ This is a simulated checkout. Server-side price calculation and mock transactions will be executed.
+              </div>
+              <button class="btn-checkout" onclick="placeMockOrder()">Place Mock Order (Authorize) 🚀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Confirmation Screen -->
+      <div class="success-view" id="successView">
+        <div class="success-icon">✓</div>
+        <h2 style="font-size: 26px; margin-bottom: 8px;">Order Confirmed!</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px;">Thank you for testing the Faha Shop checkout simulation.</p>
+        <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; max-width: 400px; margin: 0 auto 24px; text-align: left;">
+          <div class="summary-row"><span>Order Number:</span><b id="confOrderNum" style="color:#fff;">ORD-78921</b></div>
+          <div class="summary-row"><span>Status:</span><b style="color:var(--success);">CONFIRMED</b></div>
+          <div class="summary-row"><span>Payment:</span><b style="color:var(--accent);">PAID_MOCK</b></div>
+          <div class="summary-row"><span>Txn Ref:</span><b id="confTxnRef" style="color:#fff;">MOCK-TXN-9842</b></div>
+        </div>
+        <button class="btn-add" onclick="closeCheckoutModal(); resetDemo();" style="margin: 0 auto;">Back to Storefront</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Element -->
+  <div class="toast" id="toast">
+    <span id="toastMsg">Product added to cart!</span>
+  </div>
+
+  <script>
+    // Product Catalogue Data
+    const products = [
+      {
+        id: "prod-1",
+        name: "Keychron K8 Pro Mechanical Keyboard",
+        category: "Keyboards",
+        price: 4499,
+        rating: "4.9 (128 reviews)",
+        stock: 8,
+        desc: "Wireless QMK/VIA custom mechanical keyboard with hot-swappable RGB Gateron switches.",
+        image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "prod-2",
+        name: "Logitech MX Master 3S Mouse",
+        category: "Accessories",
+        price: 1899,
+        rating: "4.8 (340 reviews)",
+        stock: 14,
+        desc: "Quiet clicks and 8K DPI track-on-glass sensor for extreme precision and developer workflow.",
+        image: "https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "prod-3",
+        name: "Sony WH-1000XM5 Studio Headphones",
+        category: "Audio",
+        price: 6999,
+        rating: "4.9 (412 reviews)",
+        stock: 5,
+        desc: "Industry-leading noise canceling with dual processors and 8 microphones for deep focus.",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "prod-4",
+        name: "Twelve South Curve Aluminum Riser",
+        category: "Accessories",
+        price: 2299,
+        rating: "4.7 (95 reviews)",
+        stock: 12,
+        desc: "Ergonomic matte-black aluminum stand raising your MacBook to eye level.",
+        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "prod-5",
+        name: "Audio-Technica AT2020 USB+ Mic",
+        category: "Audio",
+        price: 5499,
+        rating: "4.8 (89 reviews)",
+        stock: 6,
+        desc: "Cardioid condenser microphone with headphone jack and volume control for crystal audio.",
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=400&q=80"
+      },
+      {
+        id: "prod-6",
+        name: "Custom Coiled Aviator USB-C Cable",
+        category: "Keyboards",
+        price: 1299,
+        rating: "4.6 (64 reviews)",
+        stock: 20,
+        desc: "Double-sleeved braided cable with detachable 4-pin chrome aviator connector.",
+        image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=400&q=80"
+      }
+    ];
+
+    // In-Memory Cart State
+    let cart = [
+      { product: products[0], quantity: 1 },
+      { product: products[1], quantity: 1 }
+    ];
+
+    let currentCategory = 'all';
+
+    // Render Product Grid
+    function renderCatalogue(items) {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 48px; color: var(--text-dim);">No products match your search. Try another filter.</div>`;
+        return;
+      }
+
+      items.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-thumb">
+            <span class="category-tag">${p.category}</span>
+            <span class="stock-tag">In Stock (${p.stock})</span>
+            <img src="${p.image}" alt="${p.name}">
+          </div>
+          <div class="product-body">
+            <div class="product-name">${p.name}</div>
+            <div class="product-rating">★ ${p.rating}</div>
+            <div class="product-desc">${p.desc}</div>
+            <div class="product-footer">
+              <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+              <button class="btn-add" onclick="addToCart('${p.id}')">Add to Cart +</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById('productCountLabel').textContent = `Showing ${items.length} products`;
+    }
+
+    // Filter by Category
+    function filterCategory(cat, element) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(btn => btn.classList.remove('active'));
+      if (element) element.classList.add('active');
+
+      const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+      renderCatalogue(filtered);
+    }
+
+    // Search Handling
+    function handleSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      let filtered = currentCategory === 'all' ? products : products.filter(p => p.category === currentCategory);
+
+      if (query) {
+        filtered = filtered.filter(p => p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query));
+      }
+
+      renderCatalogue(filtered);
+    }
+
+    // Add to Cart
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const existing = cart.find(item => item.product.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ product: prod, quantity: 1 });
+      }
+
+      updateCartUI();
+      showToast(`Added ${prod.name} to cart!`);
+    }
+
+    // Update Quantity
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.product.id === productId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.product.id !== productId);
+      }
+
+      updateCartUI();
+    }
+
+    // Update Cart UI
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCountBadge').textContent = totalCount;
+
+      const container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<div style="text-align: center; color: var(--text-dim); padding: 40px;">Your cart is currently empty.</div>`;
+      } else {
+        cart.forEach(item => {
+          const itemTotal = item.product.price * item.quantity;
+          subtotal += itemTotal;
+
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <div class="cart-item-img">
+              <img src="${item.product.image}" alt="">
+            </div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.product.name}</div>
+              <div class="cart-item-price">₹${item.product.price.toLocaleString('en-IN')}</div>
+              <div class="stepper">
+                <button class="stepper-btn" onclick="updateQty('${item.product.id}', -1)">-</button>
+                <span class="stepper-value">${item.quantity}</span>
+                <button class="stepper-btn" onclick="updateQty('${item.product.id}', 1)">+</button>
+                <span style="margin-left: auto; font-size: 13px; font-weight: 700;">₹${itemTotal.toLocaleString('en-IN')}</span>
+              </div>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      }
+
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      document.getElementById('cartSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('cartTax').textContent = `₹${tax.toLocaleString('en-IN')}`;
+      document.getElementById('cartTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+    }
+
+    // Toggle Cart Drawer
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('cartOverlay');
+      if (open) {
+        updateCartUI();
+        drawer.classList.add('open');
+        overlay.classList.add('open');
+      } else {
+        drawer.classList.remove('open');
+        overlay.classList.remove('open');
+      }
+    }
+
+    // Checkout Flow
+    function proceedFromCartToCheckout() {
+      if (cart.length === 0) {
+        showToast('Add at least one item to proceed to checkout!');
+        return;
+      }
+      toggleCart(false);
+      openCheckoutModal();
+    }
+
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        showToast('Please add items to cart first!');
+        toggleCart(true);
+        return;
+      }
+
+      const container = document.getElementById('checkoutSummaryItems');
+      container.innerHTML = '';
+      let subtotal = 0;
+
+      cart.forEach(item => {
+        subtotal += item.product.price * item.quantity;
+        const div = document.createElement('div');
+        div.className = 'summary-row';
+        div.innerHTML = `<span>${item.product.name} (${item.quantity}x)</span><span>₹${(item.product.price * item.quantity).toLocaleString('en-IN')}</span>`;
+        container.appendChild(div);
+      });
+
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      document.getElementById('chkSubtotal').textContent = `₹${subtotal.toLocaleString('en-IN')}`;
+      document.getElementById('chkTax').textContent = `₹${tax.toLocaleString('en-IN')}`;
+      document.getElementById('chkTotal').textContent = `₹${total.toLocaleString('en-IN')}`;
+
+      document.getElementById('checkoutFormContent').style.display = 'block';
+      document.getElementById('successView').style.display = 'none';
+      document.getElementById('checkoutOverlay').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutOverlay').classList.remove('open');
+    }
+
+    function selectPayment(el, method) {
+      document.querySelectorAll('.payment-option').forEach(opt => {
+        opt.classList.remove('selected');
+        opt.querySelector('span:last-child').textContent = '';
+      });
+      el.classList.add('selected');
+      el.querySelector('span:last-child').textContent = '✓';
+    }
+
+    function placeMockOrder() {
+      // Simulate server transaction & response
+      const orderNum = `ORD-${Date.now().toString().slice(-6)}`;
+      const txnRef = `MOCK-TXN-${Math.floor(Math.random() * 89999 + 10000)}`;
+
+      document.getElementById('confOrderNum').textContent = orderNum;
+      document.getElementById('confTxnRef').textContent = txnRef;
+
+      document.getElementById('checkoutFormContent').style.display = 'none';
+      document.getElementById('successView').style.display = 'block';
+
+      // Clear cart
+      cart = [];
+      updateCartUI();
+    }
+
+    function resetDemo() {
+      cart = [
+        { product: products[0], quantity: 1 },
+        { product: products[1], quantity: 1 }
+      ];
+      updateCartUI();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      filterCategory('all', document.querySelector('.filter-pill'));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    // Initial render
+    renderCatalogue(products);
+    updateCartUI();
+  </script>
+</body>
+</html>

@@ -42,3 +42,7 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
+# Agent specific files
+AGENTS.md
+.agents/

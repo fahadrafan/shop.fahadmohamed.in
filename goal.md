@@ -1,7 +1,7 @@
 # Faha's Full-Stack Mock E-Commerce Project
 ## Zero-Cost Hobby Project + Learning Roadmap
 
-**Primary goal:** Build a realistic mock e-commerce web application from scratch, deploy it publicly on the existing `fahadmohamed.in` domain, and use it as a learning project for frontend, backend, databases, REST APIs, authentication, deployment, and Playwright automation.
+**Primary goal:** Build a realistic mock e-commerce web application from scratch, deploy it publicly on the existing `fahadmohamed.in` domain, and use it as a learning project for frontend, backend, databases, REST APIs, authentication, Postman API testing, and cloud deployment.
 
 **Important:** This is a learning/mock store. It must never process real payments or collect real payment-card information.
 
@@ -63,7 +63,7 @@ For every major feature, Antigravity should:
 4. Explain the important files and functions after implementation.
 5. Explain how the frontend, backend and database interact.
 6. Tell me how I can verify the feature manually.
-7. Add/update automated tests where appropriate.
+7. Provide clear Postman API test guides (URI, method, payload, expected response) and unit tests for core logic.
 8. Avoid unnecessary abstractions or libraries.
 
 Do NOT require an explanation of every line of code. Focus on understanding:
